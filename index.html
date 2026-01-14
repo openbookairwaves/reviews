@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Book Airwaves</title>
+  <style>
+    /* START PERPLEXITY DESIGN SYSTEM (TRIMMED TO ESSENTIALS) */
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+        0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+        --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+        --focus-ring: 0 0 0 3px var(--color-focus-ring);
+        --focus-outline: 2px solid var(--color-primary);
+        --status-bg-opacity: 0.15;
+        --status-border-opacity: 0.25;
+        --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+        --color-success-rgb: var(--color-teal-300-rgb);
+        --color-error-rgb: var(--color-red-400-rgb);
+        --color-warning-rgb: var(--color-orange-400-rgb);
+        --color-info-rgb: var(--color-gray-300-rgb);
+      }
+    }
+
+    [data-color-scheme="dark"] {
+      --color-gray-400-rgb: 119, 124, 124;
+      --color-teal-300-rgb: 50, 184, 198;
+      --color-gray-300-rgb: 167, 169, 169;
+      --color-gray-200-rgb: 245, 245, 245;
+
+      --color-bg-1: rgba(29, 78, 216, 0.15);
+      --color-bg-2: rgba(180, 83, 9, 0.15);
+      --color-bg-3: rgba(21, 128, 61, 0.15);
+      --color-bg-4: rgba(185, 28, 28, 0.15);
+      --color-bg-5: rgba(107, 33, 168, 0.15);
+      --color-bg-6: rgba(194, 65, 12, 0.15);
+      --color-bg-7: rgba(190, 24, 93, 0.15);
+      --color-bg-8: rgba(8, 145, 178, 0.15);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-primary-hover: var(--color-teal-400);
+      --color-primary-active: var(--color-teal-800);
+      --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+      --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+      --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+      --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+      --color-error: var(--color-red-400);
+      --color-success: var(--color-teal-300);
+      --color-warning: var(--color-orange-400);
+      --color-info: var(--color-gray-300);
+      --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+      --color-btn-primary-text: var(--color-slate-900);
+      --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+      --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+      --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+      --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+      --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+      --color-success-rgb: var(--color-teal-300-rgb);
+      --color-error-rgb: var(--color-red-400-rgb);
+      --color-warning-rgb: var(--color-orange-400-rgb);
+      --color-info-rgb: var(--color-gray-300-rgb);
+    }
+
+    [data-color-scheme="light"] {
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+      --color-success-rgb: var(--color-teal-500-rgb);
+      --color-error-rgb: var(--color-red-500-rgb);
+      --color-warning-rgb: var(--color-orange-500-rgb);
+      --color-info-rgb: var(--color-slate-500-rgb);
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(var(--color-teal-500-rgb), 0.05), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(var(--color-brown-600-rgb), 0.05), transparent 55%),
+                  var(--color-background);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0;
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-tight);
+      color: var(--color-text);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+    h2 {
+      font-size: var(--font-size-3xl);
+    }
+    h3 {
+      font-size: var(--font-size-2xl);
+    }
+    h4 {
+      font-size: var(--font-size-xl);
+    }
+
+    p {
+      margin: 0 0 var(--space-16) 0;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    a:hover {
+      color: var(--color-primary-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-16);
+      border-radius: var(--radius-base);
+      font-size: var(--font-size-base);
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-standard);
+      border: none;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: var(--color-btn-primary-text);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn--primary:active {
+      background: var(--color-primary-active);
+    }
+
+    .btn--secondary {
+      background: var(--color-secondary);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn--secondary:hover {
+      background: var(--color-secondary-hover);
+    }
+
+    .btn--secondary:active {
+      background: var(--color-secondary-active);
+    }
+
+    .btn--sm {
+      padding: var(--space-4) var(--space-12);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn--full-width {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-control {
+      display: block;
+      width: 100%;
+      padding: var(--space-8) var(--space-12);
+      font-size: var(--font-size-md);
+      line-height: 1.5;
+      color: var(--color-text);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      transition: border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    textarea.form-control {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-base);
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-primary);
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--space-8);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-sm);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-16);
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      border-radius: 20px;
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    [data-color-scheme="dark"] .card {
+      background-color: rgba(31, 33, 33, 0.9);
+    }
+
+    .card__body {
+      padding: 18px 20px 20px 20px;
+    }
+
+    .card__header {
+      padding: 16px 20px 10px 20px;
+      border-bottom: 1px solid rgba(var(--color-brown-600-rgb), 0.08);
+    }
+
+    .card__footer {
+      padding: 12px 20px 16px 20px;
+      border-top: 1px solid rgba(var(--color-brown-600-rgb), 0.08);
+    }
+
+    .container {
+      width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+      padding-right: var(--space-16);
+      padding-left: var(--space-16);
+      max-width: var(--container-xl);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-right: var(--space-24);
+        padding-left: var(--space-24);
+      }
+    }
+
+    .flex {
+      display: flex;
+    }
+    .flex-col {
+      flex-direction: column;
+    }
+    .flex-row {
+      flex-direction: row;
+    }
+    .items-center {
+      align-items: center;
+    }
+    .items-start {
+      align-items: flex-start;
+    }
+    .justify-between {
+      justify-content: space-between;
+    }
+    .justify-center {
+      justify-content: center;
+    }
+    .gap-4 {
+      gap: var(--space-4);
+    }
+    .gap-8 {
+      gap: var(--space-8);
+    }
+    .gap-12 {
+      gap: var(--space-12);
+    }
+    .gap-16 {
+      gap: var(--space-16);
+    }
+    .gap-24 {
+      gap: var(--space-24);
+    }
+
+    .mt-8 {
+      margin-top: var(--space-8);
+    }
+    .mt-12 {
+      margin-top: var(--space-12);
+    }
+    .mt-16 {
+      margin-top: var(--space-16);
+    }
+    .mt-24 {
+      margin-top: var(--space-24);
+    }
+    .mb-0 {
+      margin-bottom: 0;
+    }
+    .mb-4 {
+      margin-bottom: var(--space-4);
+    }
+    .mb-8 {
+      margin-bottom: var(--space-8);
+    }
+    .mb-12 {
+      margin-bottom: var(--space-12);
+    }
+    .mb-16 {
+      margin-bottom: var(--space-16);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(var(--color-teal-500-rgb), 0.08);
+      color: rgba(var(--color-teal-500-rgb), 1);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag--muted {
+      background: rgba(var(--color-brown-600-rgb), 0.06);
+      color: rgba(var(--color-brown-600-rgb), 0.9);
+    }
+
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--color-teal-500-rgb), 0.08);
+      color: rgba(var(--color-teal-500-rgb), 1);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-rating span.star {
+      color: rgba(245, 158, 11, 1);
+    }
+
+    .layout {
+      min-height: 100vh;
+      padding-top: 16px;
+      padding-bottom: 32px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(
+          to bottom,
+          rgba(252, 252, 249, 0.92),
+          rgba(252, 252, 249, 0.8),
+          transparent
+        );
+      border-bottom: 1px solid rgba(var(--color-brown-600-rgb), 0.08);
+    }
+
+    [data-color-scheme="dark"] .header {
+      background: linear-gradient(
+          to bottom,
+          rgba(31, 33, 33, 0.96),
+          rgba(31, 33, 33, 0.85),
+          transparent
+        );
+      border-bottom-color: rgba(119, 124, 124, 0.25);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px 10px 16px;
+      max-width: var(--container-xl);
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding-inline: 24px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: conic-gradient(
+        from 180deg,
+        rgba(33, 128, 141, 0.1),
+        rgba(33, 128, 141, 0.9),
+        rgba(94, 82, 64, 1),
+        rgba(33, 128, 141, 0.1)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-mark span {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--color-cream-50);
+    }
+
+    .brand-text-main {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: background var(--duration-normal) var(--ease-standard),
+        border-color var(--duration-normal) var(--ease-standard);
+    }
+
+    .theme-toggle-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--color-primary);
+      transform: translateX(0);
+      transition: transform var(--duration-normal) var(--ease-standard),
+        background var(--duration-normal) var(--ease-standard);
+    }
+
+    [data-color-scheme="dark"] .theme-toggle-thumb {
+      transform: translateX(12px);
+    }
+
+    .theme-toggle-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 6px;
+      font-size: 11px;
+      pointer-events: none;
+      color: var(--color-text-secondary);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .search-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-wrapper input {
+      padding-left: 34px;
+    }
+
+    .search-input-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .filter-row select {
+      max-width: 180px;
+    }
+
+    .pill-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--color-brown-600-rgb), 0.2);
+      background: rgba(var(--color-brown-600-rgb), 0.04);
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      transition: background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+    }
+
+    .pill-filter--active {
+      background: rgba(var(--color-teal-500-rgb), 0.12);
+      color: rgba(var(--color-teal-500-rgb), 1);
+      border-color: rgba(var(--color-teal-500-rgb), 0.6);
+    }
+
+    .pill-filter span.icon {
+      font-size: 13px;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .review-card {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .review-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cover-spine {
+      width: 70px;
+      height: 100%;
+      min-height: 96px;
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        rgba(var(--color-teal-500-rgb), 0.14),
+        rgba(var(--color-brown-600-rgb), 0.22)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .review-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .review-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .review-title-row h3 {
+      font-size: 16px;
+    }
+
+    .review-author {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+
+    .review-meta-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .review-meta-bottom span.bullet::before {
+      content: "•";
+      margin-right: 4px;
+    }
+
+    .review-body {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: 6px;
+    }
+
+    .review-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 16px;
+    }
+
+    .sidebar-heading {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(var(--color-brown-600-rgb), 0.08);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+    }
+
+    .chip:hover {
+      border-color: rgba(var(--color-brown-600-rgb), 0.24);
+    }
+
+    .chip--active {
+      background: rgba(var(--color-teal-500-rgb), 0.12);
+      color: rgba(var(--color-teal-500-rgb), 1);
+      border-color: rgba(var(--color-teal-500-rgb), 0.7);
+    }
+
+    .empty-state {
+      padding: 22px 18px;
+      border-radius: 16px;
+      border: 1px dashed rgba(var(--color-brown-600-rgb), 0.28);
+      background: rgba(var(--color-brown-600-rgb), 0.04);
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      display: flex;
+      gap: 10px;
+    }
+
+    .empty-state-icon {
+      font-size: 18px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-6) var(--space-12);
+      border-radius: var(--radius-full);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-xs);
+    }
+
+    .status--error {
+      background-color: rgba(var(--color-error-rgb), 0.1);
+      color: var(--color-error);
+      border: 1px solid rgba(var(--color-error-rgb), 0.3);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+        format('woff2');
+    }
+    /* END DESIGN SYSTEM */
+
+    /* Page-level tweaks */
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 30px;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+
+    .rating-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+
+    .rating-input-row input[type="number"] {
+      max-width: 70px;
+    }
+
+    .form-row-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-row-inline .form-group {
+      flex: 1;
+      min-width: 120px;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      .form-row-inline {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>OB</span>
+        </div>
+        <div>
+          <div class="brand-text-main">Open Book Airwaves</div>
+          <div class="brand-text-sub">Reviews • Recs • Reader Radio</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn--secondary btn--sm" id="add-demo-btn" type="button">
+          Populate Demo Reviews
+        </button>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+        >
+          <div class="theme-toggle-icon">
+            <span>☀️</span>
+            <span>🌙</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="container">
+      <section aria-label="Open Book Airwaves content">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card__body">
+            <div class="flex flex-col gap-8">
+              <div>
+                <div class="hero-eyebrow">Your personal reading log on the web</div>
+                <h1 class="hero-title">Open Book Airwaves</h1>
+                <p class="hero-subtitle">
+                  Capture your thoughts on every book you finish, search by mood or genre,
+                  and surface the reads you can&apos;t stop recommending.
+                </p>
+              </div>
+
+              <div class="main-grid">
+                <!-- Left: Review list, search, filters -->
+                <section aria-label="Reviews grid">
+                  <div class="search-row">
+                    <div class="search-input-wrapper">
+                      <span class="search-input-icon" aria-hidden="true">🔎</span>
+                      <input
+                        id="search-input"
+                        class="form-control"
+                        type="text"
+                        placeholder="Search by title, author, tag, or words in your review..."
+                        autocomplete="off"
+                      />
+                    </div>
+                    <button
+                      class="btn btn--secondary btn--sm"
+                      id="clear-filters-btn"
+                      type="button"
+                    >
+                      Clear filters
+                    </button>
+                  </div>
+
+                  <div class="filter-row" aria-label="Filter reviews">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label" for="sort-select">Sort by</label>
+                      <select id="sort-select" class="form-control">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="rating-high">Rating: high to low</option>
+                        <option value="rating-low">Rating: low to high</option>
+                        <option value="title">Title A–Z</option>
+                      </select>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="pill-filter"
+                      id="filter-unrated-btn"
+                    >
+                      <span class="icon">☆</span>
+                      <span>Show only 4★+</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="pill-filter"
+                      id="filter-favorites-btn"
+                    >
+                      <span class="icon">📌</span>
+                      <span>Show favorites</span>
+                    </button>
+                  </div>
+
+                  <div id="reviews-container" class="reviews-list" aria-live="polite"></div>
+
+                  <div id="empty-state" class="empty-state" style="display: none;">
+                    <div class="empty-state-icon" aria-hidden="true">📚</div>
+                    <div>
+                      <strong>No reviews match that yet.</strong>
+                      <p class="mb-0">
+                        Try clearing filters, adjusting your search, or add your first
+                        review in the panel on the right.
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Right: Add review & quick filters -->
+                <aside aria-label="Add review and quick filters">
+                  <div class="sidebar-section">
+                    <div class="card">
+                      <div class="card__header">
+                        <span class="tag">New entry</span>
+                        <h2 style="font-size: 16px; margin-top: 6px; margin-bottom: 4px;">
+                          Log a book you&apos;ve finished
+                        </h2>
+                        <p style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 0;">
+                          All data lives in this page while it&apos;s open – ready to
+                          export to any static host (GitHub Pages, Netlify, etc.).
+                        </p>
+                      </div>
+                      <div class="card__body">
+                        <form id="review-form">
+                          <div class="form-row-inline">
+                            <div class="form-group">
+                              <label class="form-label" for="title-input">Title *</label>
+                              <input
+                                id="title-input"
+                                class="form-control"
+                                type="text"
+                                required
+                              />
+                            </div>
+                            <div class="form-group">
+                              <label class="form-label" for="author-input">Author *</label>
+                              <input
+                                id="author-input"
+                                class="form-control"
+                                type="text"
+                                required
+                              />
+                            </div>
+                          </div>
+
+                          <div class="form-row-inline" style="margin-top: 10px;">
+                            <div class="form-group">
+                              <label class="form-label" for="genre-input">Genre</label>
+                              <input
+                                id="genre-input"
+                                class="form-control"
+                                type="text"
+                                placeholder="Mystery, sci-fi, memoir..."
+                              />
+                            </div>
+                            <div class="form-group">
+                              <label class="form-label" for="tags-input">
+                                Tags
+                                <span style="font-weight: 400; color: var(--color-text-secondary);">
+                                  (comma‑separated)
+                                </span>
+                              </label>
+                              <input
+                                id="tags-input"
+                                class="form-control"
+                                type="text"
+                                placeholder="noir, time travel, cozy"
+                              />
+                            </div>
+                          </div>
+
+                          <div class="form-group" style="margin-top: 10px;">
+                            <label class="form-label" for="review-textarea">
+                              Your review
+                            </label>
+                            <textarea
+                              id="review-textarea"
+                              class="form-control"
+                              placeholder="What stayed with you? Who would you recommend it to?"
+                            ></textarea>
+                          </div>
+
+                          <div class="form-row-inline" style="margin-top: 6px;">
+                            <div class="form-group">
+                              <label class="form-label" for="rating-input">Rating</label>
+                              <div class="rating-input-row">
+                                <input
+                                  id="rating-input"
+                                  class="form-control"
+                                  type="number"
+                                  min="0"
+                                  max="5"
+                                  step="0.5"
+                                  placeholder="4.5"
+                                />
+                                <span>/ 5</span>
+                              </div>
+                            </div>
+                            <div class="form-group">
+                              <label class="form-label" for="status-select">Status</label>
+                              <select id="status-select" class="form-control">
+                                <option value="finished">Finished</option>
+                                <option value="did-not-finish">Did not finish</option>
+                                <option value="reread">Re‑read</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="form-group" style="margin-top: 6px;">
+                            <label class="form-label">
+                              <input
+                                id="favorite-checkbox"
+                                type="checkbox"
+                                style="margin-right: 6px;"
+                              />
+                              Mark as favorite / most recommended
+                            </label>
+                          </div>
+
+                          <div id="form-error" class="status status--error" style="display:none; margin-bottom: 8px;">
+                            Please add a title and author before submitting.
+                          </div>
+
+                          <button
+                            type="submit"
+                            class="btn btn--primary btn--full-width"
+                            style="margin-top: 4px;"
+                          >
+                            Save review to this page
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sidebar-section">
+                    <div class="card">
+                      <div class="card__body">
+                        <div class="sidebar-heading">Quick filters</div>
+                        <div class="chips-row" id="quick-tags-container"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="footer-note">
+                    Tip: Save this as <code>index.html</code> and host it free on
+                    GitHub Pages, Netlify, or Vercel as a static site.
+                  </p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const addDemoBtn = document.getElementById('add-demo-btn');
+      const reviewsContainer = document.getElementById('reviews-container');
+      const emptyStateEl = document.getElementById('empty-state');
+      const searchInput = document.getElementById('search-input');
+      const sortSelect = document.getElementById('sort-select');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const filterUnratedBtn = document.getElementById('filter-unrated-btn');
+      const filterFavoritesBtn = document.getElementById('filter-favorites-btn');
+      const quickTagsContainer = document.getElementById('quick-tags-container');
+
+      const reviewForm = document.getElementById('review-form');
+      const titleInput = document.getElementById('title-input');
+      const authorInput = document.getElementById('author-input');
+      const genreInput = document.getElementById('genre-input');
+      const tagsInput = document.getElementById('tags-input');
+      const reviewTextarea = document.getElementById('review-textarea');
+      const ratingInput = document.getElementById('rating-input');
+      const statusSelect = document.getElementById('status-select');
+      const favoriteCheckbox = document.getElementById('favorite-checkbox');
+      const formError = document.getElementById('form-error');
+
+      let reviews = [];
+      let activeFilters = {
+        search: '',
+        minRating4Plus: false,
+        favoritesOnly: false,
+        quickTag: null
+      };
+
+      function toggleTheme() {
+        const current = root.getAttribute('data-color-scheme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-color-scheme', next);
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      function createDemoReviews() {
+        if (reviews.length > 0) return;
+
+        const demo = [
+          {
+            id: 'demo-1',
+            title: 'The Midnight Archive',
+            author: 'Leah K. Sato',
+            genre: 'Mystery / Speculative',
+            tags: ['mystery', 'alternate history', 'library'],
+            rating: 4.5,
+            status: 'finished',
+            favorite: true,
+            body:
+              'A slow-burn mystery set in an impossible archive that shelves versions of history that never happened. Smart, moody, and perfect if you like stories about memory and what we choose to forget.',
+            createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3
+          },
+          {
+            id: 'demo-2',
+            title: 'Signal on Quiet Street',
+            author: 'Marcos Delaney',
+            genre: 'Thriller',
+            tags: ['thriller', 'surveillance', 'standalone'],
+            rating: 4,
+            status: 'finished',
+            favorite: false,
+            body:
+              'Taut, contemporary thriller about a whistleblower hiding in plain sight. Short chapters, clean prose, and a satisfying final twist.',
+            createdAt: Date.now() - 1000 * 60 * 60 * 24 * 10
+          },
+          {
+            id: 'demo-3',
+            title: 'Kitchen Radio',
+            author: 'Mina Okada',
+            genre: 'Literary / Contemporary',
+            tags: ['character-driven', 'quiet', 'food'],
+            rating: 5,
+            status: 'reread',
+            favorite: true,
+            body:
+              'Tender, low-stakes novel about a late-night radio host and the callers who keep her company. If you like character studies and food writing, this is an easy recommendation.',
+            createdAt: Date.now() - 1000 * 60 * 60 * 24 * 20
+          }
+        ];
+
+        reviews = demo.slice();
+        renderReviews();
+        rebuildQuickTags();
+      }
+
+      addDemoBtn.addEventListener('click', function () {
+        createDemoReviews();
+      });
+
+      function getRatingLabel(rating) {
+        if (typeof rating !== 'number' || isNaN(rating)) return 'Unrated';
+        if (rating >= 4.5) return 'Instant favorite';
+        if (rating >= 4) return 'Strong recommend';
+        if (rating >= 3) return 'Worth a look';
+        if (rating > 0) return 'Mixed';
+        return 'Unrated';
+      }
+
+      function renderReviews() {
+        reviewsContainer.innerHTML = '';
+
+        let filtered = reviews.slice();
+
+        if (activeFilters.search.trim() !== '') {
+          const q = activeFilters.search.toLowerCase();
+          filtered = filtered.filter((r) => {
+            const haystack = [
+              r.title,
+              r.author,
+              r.genre,
+              r.body,
+              (r.tags || []).join(' ')
+            ]
+              .join(' ')
+              .toLowerCase();
+            return haystack.includes(q);
+          });
+        }
+
+        if (activeFilters.minRating4Plus) {
+          filtered = filtered.filter((r) => typeof r.rating === 'number' && r.rating >= 4);
+        }
+
+        if (activeFilters.favoritesOnly) {
+          filtered = filtered.filter((r) => !!r.favorite);
+        }
+
+        if (activeFilters.quickTag) {
+          const tag = activeFilters.quickTag.toLowerCase();
+          filtered = filtered.filter((r) =>
+            (r.tags || []).some((t) => t.toLowerCase() === tag)
+          );
+        }
+
+        const sortBy = sortSelect.value;
+        filtered.sort((a, b) => {
+          if (sortBy === 'newest') return b.createdAt - a.createdAt;
+          if (sortBy === 'oldest') return a.createdAt - b.createdAt;
+          if (sortBy === 'rating-high') return (b.rating || 0) - (a.rating || 0);
+          if (sortBy === 'rating-low') return (a.rating || 0) - (b.rating || 0);
+          if (sortBy === 'title') return a.title.localeCompare(b.title);
+          return 0;
+        });
+
+        if (filtered.length === 0) {
+          emptyStateEl.style.display = 'flex';
+          return;
+        } else {
+          emptyStateEl.style.display = 'none';
+        }
+
+        filtered.forEach((review) => {
+          const cardWrapper = document.createElement('article');
+          cardWrapper.className = 'card';
+
+          const body = document.createElement('div');
+          body.className = 'card__body';
+
+          const grid = document.createElement('div');
+          grid.className = 'review-card';
+
+          const cover = document.createElement('div');
+          cover.className = 'cover-spine';
+          const initials =
+            (review.title || '')
+              .split(' ')
+              .slice(0, 2)
+              .map((w) => w[0])
+              .join('')
+              .toUpperCase() || 'BK';
+          cover.textContent = initials;
+
+          const main = document.createElement('div');
+
+          const topMeta = document.createElement('div');
+          topMeta.className = 'review-meta-top';
+
+          if (review.genre) {
+            const genreTag = document.createElement('span');
+            genreTag.className = 'tag tag--muted';
+            genreTag.textContent = review.genre;
+            topMeta.appendChild(genreTag);
+          }
+
+          if (review.favorite) {
+            const favTag = document.createElement('span');
+            favTag.className = 'tag';
+            favTag.textContent = 'Favorite';
+            topMeta.appendChild(favTag);
+          }
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'review-title-row';
+
+          const titleEl = document.createElement('h3');
+          titleEl.textContent = review.title || 'Untitled book';
+
+          const ratingBadge = document.createElement('div');
+          ratingBadge.className = 'badge-rating';
+
+          const starSpan = document.createElement('span');
+          starSpan.className = 'star';
+          starSpan.textContent = typeof review.rating === 'number' ? '★' : '☆';
+
+          const valSpan = document.createElement('span');
+          valSpan.textContent =
+            typeof review.rating === 'number' ? `${review.rating.toFixed(1)}` : 'Unrated';
+
+          ratingBadge.appendChild(starSpan);
+          ratingBadge.appendChild(valSpan);
+
+          titleRow.appendChild(titleEl);
+          titleRow.appendChild(ratingBadge);
+
+          const authorEl = document.createElement('div');
+          authorEl.className = 'review-author';
+          authorEl.textContent = review.author ? `by ${review.author}` : 'Author unknown';
+
+          const bodyText = document.createElement('p');
+          bodyText.className = 'review-body';
+          bodyText.textContent =
+            review.body ||
+            'You have not added thoughts for this one yet. Use the form to the right to jot down what stuck with you.';
+
+          const tagsRow = document.createElement('div');
+          tagsRow.className = 'review-tags';
+          (review.tags || []).forEach((tag) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip';
+            chip.textContent = tag;
+            chip.addEventListener('click', () => {
+              if (activeFilters.quickTag === tag) {
+                activeFilters.quickTag = null;
+              } else {
+                activeFilters.quickTag = tag;
+              }
+              updateQuickTagChips();
+              renderReviews();
+            });
+            tagsRow.appendChild(chip);
+          });
+
+          const bottomMeta = document.createElement('div');
+          bottomMeta.className = 'review-meta-bottom';
+
+          const ratingLabelSpan = document.createElement('span');
+          ratingLabelSpan.textContent = getRatingLabel(review.rating);
+          bottomMeta.appendChild(ratingLabelSpan);
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'bullet';
+          statusSpan.textContent =
+            review.status === 'did-not-finish'
+              ? 'Did not finish'
+              : review.status === 'reread'
+              ? 'Re‑read'
+              : 'Finished';
+          bottomMeta.appendChild(statusSpan);
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'bullet';
+          const date = new Date(review.createdAt);
+          dateSpan.textContent = date.toLocaleDateString();
+          bottomMeta.appendChild(dateSpan);
+
+          main.appendChild(topMeta);
+          main.appendChild(titleRow);
+          main.appendChild(authorEl);
+          main.appendChild(bodyText);
+          if ((review.tags || []).length > 0) {
+            main.appendChild(tagsRow);
+          }
+          main.appendChild(bottomMeta);
+
+          grid.appendChild(cover);
+          grid.appendChild(main);
+
+          body.appendChild(grid);
+          cardWrapper.appendChild(body);
+
+          reviewsContainer.appendChild(cardWrapper);
+        });
+      }
+
+      function rebuildQuickTags() {
+        quickTagsContainer.innerHTML = '';
+        const tagCounts = new Map();
+        reviews.forEach((r) => {
+          (r.tags || []).forEach((tag) => {
+            const key = tag.toLowerCase();
+            tagCounts.set(key, (tagCounts.get(key) || 0) + 1);
+          });
+        });
+
+        const sortedTags = Array.from(tagCounts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 12);
+
+        sortedTags.forEach(([tag, count]) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.dataset.tag = tag;
+          chip.textContent = `${tag} (${count})`;
+          chip.addEventListener('click', () => {
+            if (activeFilters.quickTag === tag) {
+              activeFilters.quickTag = null;
+            } else {
+              activeFilters.quickTag = tag;
+            }
+            updateQuickTagChips();
+            renderReviews();
+          });
+          quickTagsContainer.appendChild(chip);
+        });
+
+        updateQuickTagChips();
+      }
+
+      function updateQuickTagChips() {
+        const chips = quickTagsContainer.querySelectorAll('.chip');
+        chips.forEach((chip) => {
+          const tag = chip.dataset.tag;
+          if (activeFilters.quickTag && tag === activeFilters.quickTag.toLowerCase()) {
+            chip.classList.add('chip--active');
+          } else {
+            chip.classList.remove('chip--active');
+          }
+        });
+      }
+
+      reviewForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formError.style.display = 'none';
+
+        const title = titleInput.value.trim();
+        const author = authorInput.value.trim();
+
+        if (!title || !author) {
+          formError.style.display = 'inline-flex';
+          return;
+        }
+
+        const genre = genreInput.value.trim();
+        const tagsRaw = tagsInput.value.trim();
+        const body = reviewTextarea.value.trim();
+        const ratingVal = ratingInput.value.trim();
+        const rating =
+          ratingVal === '' || isNaN(Number(ratingVal)) ? null : Math.max(0, Math.min(5, Number(ratingVal)));
+        const status = statusSelect.value;
+        const favorite = favoriteCheckbox.checked;
+
+        const tags =
+          tagsRaw === ''
+            ? []
+            : tagsRaw
+                .split(',')
+                .map((t) => t.trim())
+                .filter(Boolean);
+
+        const review = {
+          id: 'rev-' + Date.now().toString(36),
+          title,
+          author,
+          genre,
+          tags,
+          rating,
+          status,
+          favorite,
+          body,
+          createdAt: Date.now()
+        };
+
+        reviews.unshift(review);
+
+        reviewForm.reset();
+        formError.style.display = 'none';
+
+        activeFilters.search = '';
+        searchInput.value = '';
+        renderReviews();
+        rebuildQuickTags();
+      });
+
+      searchInput.addEventListener('input', function () {
+        activeFilters.search = searchInput.value;
+        renderReviews();
+      });
+
+      sortSelect.addEventListener('change', function () {
+        renderReviews();
+      });
+
+      filterUnratedBtn.addEventListener('click', function () {
+        activeFilters.minRating4Plus = !activeFilters.minRating4Plus;
+        filterUnratedBtn.classList.toggle('pill-filter--active', activeFilters.minRating4Plus);
+        renderReviews();
+      });
+
+      filterFavoritesBtn.addEventListener('click', function () {
+        activeFilters.favoritesOnly = !activeFilters.favoritesOnly;
+        filterFavoritesBtn.classList.toggle('pill-filter--active', activeFilters.favoritesOnly);
+        renderReviews();
+      });
+
+      clearFiltersBtn.addEventListener('click', function () {
+        activeFilters = {
+          search: '',
+          minRating4Plus: false,
+          favoritesOnly: false,
+          quickTag: null
+        };
+        searchInput.value = '';
+        sortSelect.value = 'newest';
+        filterUnratedBtn.classList.remove('pill-filter--active');
+        filterFavoritesBtn.classList.remove('pill-filter--active');
+        updateQuickTagChips();
+        renderReviews();
+      });
+
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
